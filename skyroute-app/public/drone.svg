@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Arms -->
+  <line x1="32" y1="32" x2="10" y2="10" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="32" y1="32" x2="54" y2="10" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="32" y1="32" x2="10" y2="54" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="32" y1="32" x2="54" y2="54" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Propellers top-left -->
+  <ellipse cx="10" cy="10" rx="9" ry="3" fill="#94a3b8" opacity="0.85" transform="rotate(-45 10 10)"/>
+  <!-- Propellers top-right -->
+  <ellipse cx="54" cy="10" rx="9" ry="3" fill="#94a3b8" opacity="0.85" transform="rotate(45 54 10)"/>
+  <!-- Propellers bottom-left -->
+  <ellipse cx="10" cy="54" rx="9" ry="3" fill="#94a3b8" opacity="0.85" transform="rotate(45 10 54)"/>
+  <!-- Propellers bottom-right -->
+  <ellipse cx="54" cy="54" rx="9" ry="3" fill="#94a3b8" opacity="0.85" transform="rotate(-45 54 54)"/>
+
+  <!-- Motor hubs -->
+  <circle cx="10" cy="10" r="4" fill="#334155"/>
+  <circle cx="54" cy="10" r="4" fill="#334155"/>
+  <circle cx="10" cy="54" r="4" fill="#334155"/>
+  <circle cx="54" cy="54" r="4" fill="#334155"/>
+
+  <!-- Body -->
+  <rect x="24" y="24" width="16" height="16" rx="4" fill="#1e40af"/>
+  <rect x="27" y="27" width="10" height="10" rx="2" fill="#3b82f6"/>
+
+  <!-- Center dot / camera -->
+  <circle cx="32" cy="32" r="3" fill="#bfdbfe"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Head -->
+  <circle cx="16" cy="8" r="5" fill="#fbbf24"/>
+  <!-- Body -->
+  <rect x="10" y="14" width="12" height="10" rx="3" fill="#3b82f6"/>
+  <!-- Left arm -->
+  <rect x="5" y="14" width="5" height="3" rx="1.5" fill="#3b82f6"/>
+  <!-- Right arm -->
+  <rect x="22" y="14" width="5" height="3" rx="1.5" fill="#3b82f6"/>
+  <!-- Left leg -->
+  <rect x="10" y="24" width="5" height="6" rx="2" fill="#1e3a5f"/>
+  <!-- Right leg -->
+  <rect x="17" y="24" width="5" height="6" rx="2" fill="#1e3a5f"/>
+</svg>
