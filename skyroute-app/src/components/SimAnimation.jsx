@@ -3,20 +3,20 @@ import { useEffect, useRef, useCallback } from 'react';
 const W = 900, H = 420;
 
 const STATION_POS = [
-  { x: 220, y: 140 },
-  { x: 220, y: 280 },
+  { x: 225, y: 90 },  // top-left quadrant
+  { x: 340, y: 90 },  // top-left quadrant
 ];
-const DRONE_HOME = { x: 480, y: 210 };
-// 5 delivery zones spread across the 2 right-side blocks (x > 445)
+const DRONE_HOME = { x: 200, y: 350 };  // bottom-left quadrant
+// 5 delivery zones in right-side blocks — away from stations/hub
 const DELIVERY_ZONES = [
-  { x: 530, y: 52  },  // top-right — building at x=454–604, y=20–80
-  { x: 827, y: 52  },  // top-right — building at x=774–880, y=20–80
-  { x: 680, y: 52  },  // top-right — building at x=614–694, y=20–80
-  { x: 530, y: 368 },  // bottom-right — building at x=454–604, y=330–402
-  { x: 790, y: 368 },  // bottom-right — building at x=704–880, y=330–402
+  { x: 530, y: 368 },
+  { x: 680, y: 368 },
+  { x: 790, y: 368 },
+  { x: 600, y: 52  },
+  { x: 790, y: 52  },
 ];
-const QUEUE_ENTRY = { x: 70, y: 210 };
-const QUEUE2_POS  = { x: 370, y: 210 };
+const QUEUE_ENTRY = { x: 60, y: 90 };   // top-left — orders arrive
+const QUEUE2_POS  = { x: 200, y: 265 }; // bottom-left — above drone hub
 
 function lerp(a, b, t) {
   return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
@@ -265,67 +265,55 @@ export default function SimAnimation({ params, running, speed }) {
       ctx.fillRect(0, 0, W, H);
     }
 
-    // ── Lanes / flow arrows ──────────────────────────────────────────
-    ctx.strokeStyle = 'rgba(99,102,241,0.2)';
-    ctx.setLineDash([6, 8]);
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(100, H / 2); ctx.lineTo(W - 80, H / 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // ── Arrival source ───────────────────────────────────────────────
-    ctx.fillStyle = '#1e293b';
+    // ── Arrival source — top-left ────────────────────────────────────
+    ctx.fillStyle = 'rgba(15,23,42,0.82)';
     ctx.strokeStyle = '#6366f1';
     ctx.lineWidth = 2;
-    roundRect(ctx, 20, H / 2 - 40, 80, 80, 10);
+    roundRect(ctx, 18, 50, 84, 78, 10);
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#a5b4fc';
     ctx.font = 'bold 11px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('PEDIDOS', 60, H / 2 - 5);
-    ctx.fillStyle = '#6366f1';
+    ctx.fillText('PEDIDOS', 60, 83);
+    ctx.fillStyle = '#818cf8';
     ctx.font = '10px Inter, sans-serif';
-    ctx.fillText(`λ=${params.lambda}/hr`, 60, H / 2 + 12);
+    ctx.fillText(`λ=${params.lambda}/hr`, 60, 100);
 
-    // ── Queue 1 ──────────────────────────────────────────────────────
-    ctx.fillStyle = 'rgba(99,102,241,0.15)';
+    // ── Queue 1 — between source and stations ────────────────────────
+    ctx.fillStyle = 'rgba(99,102,241,0.20)';
     ctx.strokeStyle = '#6366f1';
-    ctx.lineWidth = 1;
-    roundRect(ctx, 115, H / 2 - 55, 70, 110, 8);
+    ctx.lineWidth = 1.5;
+    roundRect(ctx, 107, 48, 65, 90, 8);
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#a5b4fc';
     ctx.font = '10px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Cola 1', 150, H / 2 - 40);
+    ctx.fillText('Cola 1', 139, 65);
     ctx.fillStyle = '#818cf8';
     ctx.font = 'bold 20px Inter, sans-serif';
-    ctx.fillText(state.queue1.length, 150, H / 2 - 12);
+    ctx.fillText(state.queue1.length, 139, 91);
     ctx.fillStyle = '#64748b';
     ctx.font = '9px Inter, sans-serif';
-    ctx.fillText('en espera', 150, H / 2 + 5);
+    ctx.fillText('en espera', 139, 108);
 
-    // ── Stations ─────────────────────────────────────────────────────
+    // ── Stations — top-right quadrant ────────────────────────────────
     state.stations.forEach((st, i) => {
       const { x, y } = st.pos;
-      ctx.fillStyle = st.busy ? '#1d4ed8' : '#1e3a5f';
+      ctx.fillStyle = st.busy ? 'rgba(29,78,216,0.92)' : 'rgba(15,23,42,0.82)';
       ctx.strokeStyle = st.busy ? '#60a5fa' : '#334155';
       ctx.lineWidth = 2;
-      roundRect(ctx, x - 38, y - 30, 76, 60, 10);
+      roundRect(ctx, x - 44, y - 32, 88, 64, 10);
       ctx.fill(); ctx.stroke();
-
       ctx.fillStyle = '#e2e8f0';
       ctx.font = 'bold 10px Inter, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`Estación ${i + 1}`, x, y - 13);
-
+      ctx.fillText(`Estación ${i + 1}`, x, y - 14);
       if (st.busy) {
-        // Progress bar
         ctx.fillStyle = '#1e3a5f';
-        roundRect(ctx, x - 28, y + 2, 56, 8, 4);
+        roundRect(ctx, x - 32, y + 2, 64, 8, 4);
         ctx.fill();
         ctx.fillStyle = '#60a5fa';
-        roundRect(ctx, x - 28, y + 2, 56 * st.progress, 8, 4);
+        roundRect(ctx, x - 32, y + 2, 64 * st.progress, 8, 4);
         ctx.fill();
         ctx.fillStyle = '#93c5fd';
         ctx.font = '9px Inter, sans-serif';
@@ -333,38 +321,38 @@ export default function SimAnimation({ params, running, speed }) {
       } else {
         ctx.fillStyle = '#4ade80';
         ctx.font = '10px Inter, sans-serif';
-        ctx.fillText('libre', x, y + 16);
+        ctx.fillText('libre', x, y + 18);
       }
     });
 
-    // ── Queue 2 ──────────────────────────────────────────────────────
-    ctx.fillStyle = 'rgba(234,179,8,0.15)';
+    // ── Queue 2 — bottom-left, above drone hub ────────────────────────
+    ctx.fillStyle = 'rgba(234,179,8,0.20)';
     ctx.strokeStyle = '#eab308';
-    ctx.lineWidth = 1;
-    roundRect(ctx, 325, H / 2 - 55, 70, 110, 8);
+    ctx.lineWidth = 1.5;
+    roundRect(ctx, 160, 228, 80, 90, 8);
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fde68a';
     ctx.font = '10px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Cola 2', 360, H / 2 - 40);
+    ctx.fillText('Cola 2', 200, 245);
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 20px Inter, sans-serif';
-    ctx.fillText(state.queue2.length, 360, H / 2 - 12);
+    ctx.fillText(state.queue2.length, 200, 272);
     ctx.fillStyle = '#64748b';
     ctx.font = '9px Inter, sans-serif';
-    ctx.fillText('en espera', 360, H / 2 + 5);
+    ctx.fillText('en espera', 200, 288);
 
-    // ── Drone hub ────────────────────────────────────────────────────
-    ctx.fillStyle = 'rgba(16,185,129,0.15)';
+    // ── Drone hub — bottom-left quadrant ─────────────────────────────
+    ctx.fillStyle = 'rgba(16,185,129,0.18)';
     ctx.strokeStyle = '#10b981';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(DRONE_HOME.x, DRONE_HOME.y, 50, 0, Math.PI * 2);
+    ctx.arc(DRONE_HOME.x, DRONE_HOME.y, 52, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#6ee7b7';
     ctx.font = 'bold 11px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('DRONES', DRONE_HOME.x, DRONE_HOME.y - 32);
+    ctx.fillText('DRONES', DRONE_HOME.x, DRONE_HOME.y - 34);
 
     // ── Delivery zones — house on top of each building block ────────
     const HS = 32;
@@ -381,7 +369,7 @@ export default function SimAnimation({ params, running, speed }) {
     state.orders.filter(o => o.phase === 'arriving' || o.phase === 'queue1_waiting').forEach((o, i) => {
       ctx.fillStyle = o.color;
       ctx.beginPath();
-      ctx.arc(135 + (i % 3) * 14, H / 2 - 25 + Math.floor(i / 3) * 14, 5, 0, Math.PI * 2);
+      ctx.arc(115 + (i % 3) * 14, 68 + Math.floor(i / 3) * 14, 5, 0, Math.PI * 2);
       ctx.fill();
     });
 
@@ -454,10 +442,10 @@ export default function SimAnimation({ params, running, speed }) {
     ctx.font = '10px Inter, sans-serif';
     ctx.fillText(`Fallas: ${state.failures || 0}`, W - 150, 78);
 
-    // Labels
-    drawArrow(ctx, 100, H / 2, 115, H / 2, '#6366f1');
-    drawArrow(ctx, 185, H / 2, 325, H / 2, '#6366f1');
-    drawArrow(ctx, 395, H / 2, DRONE_HOME.x - 50, H / 2, '#eab308');
+    // Flow arrows: top prep area → Queue2 → Drone hub
+    drawArrow(ctx, 18, 150, 384, 150, '#6366f1');       // source → station2 (under top row)
+    drawArrow(ctx, 340, 122, 200, 228, '#eab308');      // stations → queue2 (diagonal)
+    drawArrow(ctx, 200, 318, 200, 300, '#10b981');      // queue2 → drone hub
   }
 
   function drawArrow(ctx, x1, y1, x2, y2, color) {

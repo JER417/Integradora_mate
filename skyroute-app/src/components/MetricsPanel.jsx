@@ -58,16 +58,22 @@ export default function MetricsPanel({ results, scenario }) {
 
   const compareData = [
     {
-      name: 'E1 Base', throughput: E1?.throughput?.toFixed(2),
-      waitPrep: E1?.avgWaitPrep?.toFixed(1), waitDrone: E1?.avgWaitDrone?.toFixed(1),
+      name: 'E1 Base',
+      throughput: +(E1?.throughput?.toFixed(2) ?? 0),
+      waitPrep:   +(E1?.avgWaitPrep?.toFixed(1) ?? 0),
+      waitDrone:  +(E1?.avgWaitDrone?.toFixed(1) ?? 0),
     },
     {
-      name: 'E2 Demanda', throughput: E2?.throughput?.toFixed(2),
-      waitPrep: E2?.avgWaitPrep?.toFixed(1), waitDrone: E2?.avgWaitDrone?.toFixed(1),
+      name: 'E2 Demanda',
+      throughput: +(E2?.throughput?.toFixed(2) ?? 0),
+      waitPrep:   +(E2?.avgWaitPrep?.toFixed(1) ?? 0),
+      waitDrone:  +(E2?.avgWaitDrone?.toFixed(1) ?? 0),
     },
     {
-      name: 'E3 +Drones', throughput: E3?.throughput?.toFixed(2),
-      waitPrep: E3?.avgWaitPrep?.toFixed(1), waitDrone: E3?.avgWaitDrone?.toFixed(1),
+      name: 'E3 +Drones',
+      throughput: +(E3?.throughput?.toFixed(2) ?? 0),
+      waitPrep:   +(E3?.avgWaitPrep?.toFixed(1) ?? 0),
+      waitDrone:  +(E3?.avgWaitDrone?.toFixed(1) ?? 0),
     },
   ];
 
